@@ -1,6 +1,17 @@
 import { HiOutlineArrowLeft, HiOutlineArrowUpRight } from "react-icons/hi2";
 import { anieshPrep } from "../data/projects";
 
+const certificationName = "Claude Certified Architect – Foundations";
+const certificationUrl = "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification";
+
+function CertificationLink() {
+  return (
+    <a href={certificationUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-violet-800 underline underline-offset-2 hover:text-violet-950">
+      {certificationName}
+    </a>
+  );
+}
+
 export default function ProjectsPage() {
   return (
     <main className="mx-auto max-w-[65rem] px-4 py-6 md:px-6 md:py-10">
@@ -26,7 +37,7 @@ export default function ProjectsPage() {
             </h2>
           </div>
           <p className="mt-6 text-xl font-semibold leading-snug text-violet-900 sm:text-2xl">Certification practice that explains the tradeoffs.</p>
-          <p className="mt-4 max-w-3xl leading-relaxed">An independent preparation platform for cloud and AI professionals, starting with Claude Certified Architect – Foundations. Practise realistic questions, compare authored explanations, and optionally explore your selected answer with Claude.</p>
+          <p className="mt-4 max-w-3xl leading-relaxed">An independent preparation platform for cloud and AI professionals, starting with <CertificationLink />. Practise realistic questions, compare authored explanations, and optionally explore your selected answer with Claude.</p>
           <nav aria-label="Explore Aniesh Prep" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-violet-700 px-5 py-3 font-medium text-white hover:bg-violet-800">
               Explore Aniesh Prep <HiOutlineArrowUpRight aria-hidden="true" />
@@ -50,7 +61,15 @@ export default function ProjectsPage() {
               <h3 id="problem-title" className="text-lg font-semibold text-black">The problem</h3>
               <p className="mt-3 leading-relaxed">{anieshPrep.problem}</p>
               <h3 className="mt-8 text-lg font-semibold text-black">What I built</h3>
-              {anieshPrep.built.split("\n\n").map((paragraph) => <p key={paragraph} className="mt-3 leading-relaxed">{paragraph}</p>)}
+              {anieshPrep.built.split("\n\n").map((paragraph) => {
+                const [before, after] = paragraph.split(certificationName);
+                return (
+                  <p key={paragraph} className="mt-3 leading-relaxed">
+                    {before}
+                    {after !== undefined && <><CertificationLink />{after}</>}
+                  </p>
+                );
+              })}
             </section>
             <section aria-labelledby="capabilities-title">
               <h3 id="capabilities-title" className="text-lg font-semibold text-black">Key capabilities</h3>
