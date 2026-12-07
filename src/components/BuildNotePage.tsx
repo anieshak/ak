@@ -14,7 +14,7 @@ export default function BuildNotePage() {
             <p className="text-sm font-medium text-violet-800">Aniesh Prep</p>
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-black sm:text-4xl">Build note</h1>
-          <p className="mt-3 max-w-3xl leading-relaxed">Designing credible alternatives without making the answer ambiguous.</p>
+          <p className="mt-3 max-w-3xl leading-relaxed">How I designed Aniesh Prep to help learners reason through architectural trade-offs.</p>
         </header>
         <div className="mt-8 max-w-3xl space-y-5 leading-relaxed">
           {anieshPrep.buildNote.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
