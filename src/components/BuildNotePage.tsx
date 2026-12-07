@@ -1,29 +1,72 @@
-import { HiOutlineArrowLeft } from "react-icons/hi2";
+import { useEffect, useState } from "react";
+import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 import { anieshPrep } from "../data/projects";
 
+const themeKey = "claude-prep-theme";
+
 export default function BuildNotePage() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.buildNoteTheme === "dark");
+  const themeLabel = dark ? "Switch to light mode" : "Switch to dark mode";
+  const ThemeIcon = dark ? HiOutlineSun : HiOutlineMoon;
+
+  useEffect(() => {
+    function synchronizeTheme(event: StorageEvent) {
+      if (event.storageArea !== localStorage || (event.key !== themeKey && event.key !== null)) return;
+      const next = event.newValue === "dark";
+      document.documentElement.dataset.buildNoteTheme = next ? "dark" : "light";
+      setDark(next);
+    }
+
+    window.addEventListener("storage", synchronizeTheme);
+    return () => window.removeEventListener("storage", synchronizeTheme);
+  }, []);
+
+  function switchTheme() {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.buildNoteTheme = next;
+    setDark(!dark);
+    try {
+      localStorage.setItem(themeKey, next);
+    } catch {
+      // The control still works when storage is unavailable.
+    }
+  }
+
   return (
-    <main className="mx-auto max-w-[65rem] px-4 py-6 md:px-6 md:py-10">
-      <article className="rounded-md bg-white p-6 text-gray-700 shadow-xl sm:p-10">
-        <a href="/projects/" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gray-600 hover:text-black">
-          <HiOutlineArrowLeft aria-hidden="true" /> Back to Projects
+    <div className="build-note">
+      <header className="build-note-masthead">
+        <a
+          className="build-note-brand"
+          href="https://prep.aniesh.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Aniesh Prep (opens in a new tab)"
+        >
+          <img src="/aniesh-prep-icon.png" width="36" height="36" alt="" />
+          Aniesh Prep
         </a>
-        <header className="mt-6 border-b border-gray-200 pb-8">
-          <div className="flex items-center gap-3">
-            <img src="/aniesh-prep-icon.png" width="32" height="32" alt="" className="size-8 object-contain" />
-            <p className="text-sm font-medium text-violet-800">Aniesh Prep</p>
-          </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-black sm:text-4xl">Build note</h1>
-          <p className="mt-3 max-w-3xl leading-relaxed">How I designed Aniesh Prep to help learners reason through architectural trade-offs.</p>
-        </header>
-        <div className="mt-8 max-w-3xl space-y-5 leading-relaxed">
-          {anieshPrep.buildNote.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-        <footer className="mt-10 border-t border-gray-200 pt-6">
-          <p className="text-sm leading-relaxed text-gray-500">{anieshPrep.disclaimer}</p>
-          <a href="/projects/" className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-gray-600 hover:text-black"><HiOutlineArrowLeft aria-hidden="true" /> Back to Projects</a>
-        </footer>
-      </article>
-    </main>
+        <a className="build-note-back" href="/projects/">Back to Projects</a>
+      </header>
+
+      <main className="build-note-content">
+        <h1>Build note</h1>
+        <p className="build-note-lead">How I designed Aniesh Prep to teach architectural trade-offs.</p>
+
+        {anieshPrep.buildNote.map(({ heading, text }) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+      </main>
+
+      <footer className="build-note-footer">
+        <p>{anieshPrep.disclaimer}</p>
+      </footer>
+
+      <button className="build-note-theme" type="button" aria-label={themeLabel} title={themeLabel} onClick={switchTheme}>
+        <ThemeIcon size={20} aria-hidden="true" />
+      </button>
+    </div>
   );
 }

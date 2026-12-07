@@ -10,7 +10,16 @@ export const anieshPrep = {
     "Saved progress across devices",
     "Optional Claude-powered Architecture Lens after practice answers"
   ],
-  "buildNote": "I built Aniesh Prep to help learners practice making architectural decisions under realistic constraints. The first track, Claude Certified Architect — Foundations, combines 125 original questions, explanations for every option, and timed mock exams. Learners can save their progress and pick up where they left off.\n\nThe question bank is built around plausible alternatives. In one scenario, a fixed workflow and a tool-using agent could both produce a renewal summary. The need for repeatable calculations and a consistent audit trail makes the fixed workflow the better choice. After submitting an answer in regular practice, learners can use the optional Architecture Lens to explore how a change in constraints could make another option fit.\n\nI reviewed all 125 questions and revised 56 to clarify the deciding constraints, improve competing answers, and make the explanations more precise. I used official documentation to check technical claims and automated checks to verify scoring, mock exam timing, and compatibility with earlier attempts. Earlier question versions and recorded scores are preserved so learners can review their results in context.\n\nThe checks verified that the assessment behaves as designed. My next step is to test whether learners can explain the deciding constraint and apply it to a new scenario.",
+  "buildNote": [
+    {
+      "heading": "Question design",
+      "text": "In one scenario, a fixed workflow and a tool-using agent could both produce a renewal summary. The fixed workflow is the better fit because the calculations must be repeatable and the decisions auditable. After answering, learners can use Architecture Lens to explore what would make the agent the better choice."
+    },
+    {
+      "heading": "What I verified",
+      "text": "I reviewed all 125 questions and revised 56 to clarify the constraints, strengthen the alternatives, and improve the explanations. I checked technical claims against official documentation and used automated checks to verify scoring, mock exam timing, and compatibility with earlier attempts. Earlier question versions and recorded scores are preserved."
+    }
+  ],
   "productDirection": "The current release covers one certification track. I intend to expand into additional cloud and AI certifications after validating learner usefulness and assessment quality. Learner outcomes and commercial demand have not yet been established.",
   "disclaimer": "Independent product. Not affiliated with or endorsed by Anthropic."
 } as const;

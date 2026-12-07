@@ -8,7 +8,7 @@ const BuildNotePage = lazy(() => import("./components/BuildNotePage"));
 
 export default function App() {
   if (/^\/projects\/buildnotes\/?$/.test(window.location.pathname)) {
-    return <Background><Suspense fallback={<p role="status" className="p-6 text-white">Opening build note…</p>}><BuildNotePage /></Suspense></Background>;
+    return <Suspense fallback={<p role="status" className="build-note-loading">Opening build note…</p>}><BuildNotePage /></Suspense>;
   }
   if (/^\/projects\/?$/.test(window.location.pathname)) {
     return <Background><Suspense fallback={<p role="status" className="p-6 text-white">Opening projects…</p>}><ProjectsPage /></Suspense></Background>;
