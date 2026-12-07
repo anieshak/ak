@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { HiOutlineArrowLeft, HiOutlineArrowUpRight } from "react-icons/hi2";
+import { anieshPrep } from "../data/projects";
 
-const certificationName = "Claude Certified Architect — Foundations";
+const certificationName = "Claude Certified Architect – Foundations";
 const certificationUrl = "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification";
 
 function CertificationLink() {
@@ -14,7 +15,7 @@ function CertificationLink() {
 
 export default function ProjectsPage() {
   useEffect(() => {
-    // The case-study section mounts after the Projects page bundle loads.
+    // Older build-note links now land on the project details.
     if (window.location.hash === "#build-note") {
       document.getElementById("build-note")?.scrollIntoView();
     }
@@ -28,10 +29,12 @@ export default function ProjectsPage() {
         </a>
         <header className="mt-6 border-b border-gray-200 pb-8">
           <h1 className="text-3xl font-semibold tracking-tight text-black sm:text-4xl">Projects</h1>
+          <p className="mt-3 max-w-2xl leading-relaxed">Products and projects built around practical problems.</p>
         </header>
 
         <article aria-labelledby="aniesh-prep-title" className="pt-8">
           <div className="space-y-3">
+            <p className="text-sm leading-relaxed text-gray-500">Early-stage product · Certification preparation</p>
             <h2 id="aniesh-prep-title" className="text-2xl font-semibold leading-tight tracking-tight text-black sm:text-3xl">
               <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-12 max-w-full items-center gap-3 rounded-md transition-colors hover:text-violet-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700 sm:gap-4">
                 <img src="/aniesh-prep-icon.png" width="48" height="48" alt="" className="size-12 shrink-0 object-contain" />
@@ -41,29 +44,48 @@ export default function ProjectsPage() {
               </a>
             </h2>
           </div>
-          <p className="mt-4 text-xl font-semibold leading-snug text-violet-900 sm:text-2xl">When is a workflow a better choice than an AI agent?</p>
-          <p className="mt-4 max-w-3xl leading-relaxed">I built Aniesh Prep to help cloud and AI professionals practise decisions like this. The first track prepares learners for <CertificationLink />.</p>
+          <p className="mt-6 text-xl font-semibold leading-snug text-violet-900 sm:text-2xl">Certification practice that explains the tradeoffs.</p>
+          <p className="mt-4 max-w-3xl leading-relaxed">An independent preparation platform for cloud and AI professionals, starting with <CertificationLink />. Practise realistic questions, compare authored explanations, and optionally explore your selected answer with Claude.</p>
           <nav aria-label="Explore Aniesh Prep" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-violet-700 px-5 py-3 font-medium text-white hover:bg-violet-800">
               Explore Aniesh Prep <HiOutlineArrowUpRight aria-hidden="true" />
             </a>
             <a href="https://prep.aniesh.com/projects/lensdemo" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-violet-800 underline underline-offset-4 hover:text-violet-950">
-              See a worked example <HiOutlineArrowUpRight aria-hidden="true" className="shrink-0" />
+              See Architecture Lens in action <HiOutlineArrowUpRight aria-hidden="true" className="shrink-0" />
             </a>
           </nav>
+          <p className="mt-4 text-sm leading-relaxed text-gray-500">{anieshPrep.disclaimer}</p>
+
           <figure className="mt-8">
             <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700" aria-label="Open Aniesh Prep from the product preview (opens in a new tab)">
-              <img src="/aniesh-prep-welcome-20261010.jpg" alt="Aniesh Prep welcome screen." width="1363" height="936" loading="lazy" className="h-auto w-full rounded-lg border border-gray-200" />
+              <img src="/aniesh-prep-welcome-20261010.jpg" alt="Aniesh Prep welcome screen showing the current certification track, free samples, Architecture Lens demo, and sign-in options." width="1363" height="936" loading="lazy" className="h-auto w-full rounded-lg border border-gray-200" />
             </a>
-            <figcaption className="mt-3 text-sm leading-relaxed text-gray-500">Product preview from 10 October 2026.</figcaption>
+            <figcaption className="mt-3 text-sm leading-relaxed text-gray-500">Product preview · Captured 10 October 2026. <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="text-violet-800 underline underline-offset-4 hover:text-violet-950">Open Aniesh Prep to explore<span className="sr-only"> (opens in a new tab)</span></a>.</figcaption>
           </figure>
 
-          <section id="build-note" aria-labelledby="build-note-title" className="mt-10 scroll-mt-6 border-t border-gray-200 pt-8">
-            <h3 id="build-note-title" className="text-lg font-semibold text-black">Question design and verification</h3>
-            <p className="mt-3 max-w-3xl leading-relaxed">In the renewal-summary question, a fixed workflow is the better fit because the calculations must be repeatable and decisions auditable. Architecture Lens shows how a tool-using agent could help if new evidence determines what to investigate next, while a fixed calculation still handles the arithmetic.</p>
-            <p className="mt-3 max-w-3xl leading-relaxed">I reviewed all 125 questions, revised 56, and used automated checks to verify scoring, mock exam timing, and compatibility with earlier attempts.</p>
-          </section>
-          <p className="mt-6 text-sm leading-relaxed text-gray-500">I build and operate Aniesh Prep under AK&amp;Co, my unincorporated venture. Aniesh Prep is independent and has no affiliation with or endorsement from Anthropic.</p>
+          <div id="build-note" className="mt-10 grid gap-8 border-t border-gray-200 pt-8 md:grid-cols-2 md:gap-12">
+            <section aria-labelledby="problem-title">
+              <h3 id="problem-title" className="text-lg font-semibold text-black">The problem</h3>
+              <p className="mt-3 leading-relaxed">{anieshPrep.problem}</p>
+              <h3 className="mt-8 text-lg font-semibold text-black">What I built</h3>
+              {anieshPrep.built.split("\n\n").map((paragraph) => {
+                const [before, after] = paragraph.split(certificationName);
+                return (
+                  <p key={paragraph} className="mt-3 leading-relaxed">
+                    {before}
+                    {after !== undefined && <><CertificationLink />{after}</>}
+                  </p>
+                );
+              })}
+            </section>
+            <section aria-labelledby="capabilities-title">
+              <h3 id="capabilities-title" className="text-lg font-semibold text-black">Key capabilities</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+                {anieshPrep.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-gray-500">Sign in with email/password or Google.</p>
+            </section>
+          </div>
         </article>
         <footer className="mt-10 border-t border-gray-200 pt-6">
           <a href="/" className="inline-flex min-h-11 items-center gap-2 font-medium text-gray-600 hover:text-black"><HiOutlineArrowLeft aria-hidden="true" /> Back to Aniesh</a>
