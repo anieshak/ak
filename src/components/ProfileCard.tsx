@@ -40,8 +40,8 @@ export default function ProfileCard() {
         <div className="relative overflow-hidden bg-gray-100 shadow-md">
           <img
             src={profileImg}
-            alt="Aniesh"
-            title="Aniesh"
+            alt="Portrait of Aniesh Kumar"
+            title="Aniesh Kumar"
             className="w-full aspect-[3/4] object-cover object-top"
           />
         </div>
