@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.aniesh.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.aniesh.com/</loc>
+    <image:image><image:loc>https://www.aniesh.com/assets/aniesh-profile-DzviRm81.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://www.aniesh.com/projects/</loc></url>
 </urlset>
