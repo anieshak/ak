@@ -54,8 +54,9 @@ export default function ProfileCard() {
             Aniesh Kumar
           </h1>
           <p className="text-base text-lg text-black italic mb-8">
-            I’m a <span>Customer Success Manager</span> focused on cloud, AI,
-            and helping customers turn technology into meaningful outcomes.
+            I’m a <span>Senior Digital Customer Success Manager at Alteryx</span> focused on cloud, AI,
+            and helping customers turn technology into meaningful outcomes. I also built{" "}
+            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ANIESH PREP</a>.
           </p>
 
           {/* Social Links */}
