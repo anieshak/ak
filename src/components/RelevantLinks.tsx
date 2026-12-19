@@ -27,7 +27,7 @@ export default function RelevantLinks() {
       important: true,
     },
     {
-      name: "GitHub",
+      name: "Aniesh Kumar on GitHub",
       icon: <FaGithub />,
       url: "https://github.com/anieshak/",
       hoverClass: "text-[#171515]",
