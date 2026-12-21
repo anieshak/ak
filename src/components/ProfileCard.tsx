@@ -58,7 +58,8 @@ export default function ProfileCard() {
             As a <span>Senior Digital Customer Success Manager at Alteryx</span>, I help customers
             adopt analytics technology and drive business outcomes. Beyond work, I explore AI,
             build software and turn ideas into products. I’m also the creator of{" "}
-            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ANIESH PREP</a>.
+            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ANIESH PREP</a>, an independent platform for
+            scenario-based certification preparation.
           </p>
 
           {/* Social Links */}
