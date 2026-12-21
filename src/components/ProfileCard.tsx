@@ -54,8 +54,10 @@ export default function ProfileCard() {
             Aniesh Kumar
           </h1>
           <p className="text-base text-lg text-black italic mb-8">
-            I’m a <span>Senior Digital Customer Success Manager at Alteryx</span> focused on cloud, AI,
-            and helping customers turn technology into meaningful outcomes. I also built{" "}
+            I’m a curious technologist, customer success professional and independent builder.
+            As a <span>Senior Digital Customer Success Manager at Alteryx</span>, I help customers
+            adopt analytics technology and drive business outcomes. Beyond work, I explore AI,
+            build software and turn ideas into products. I’m also the creator of{" "}
             <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ANIESH PREP</a>.
           </p>
 
