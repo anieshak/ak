@@ -58,7 +58,7 @@ export default function ProfileCard() {
           </p>
           <p className="text-base text-lg text-black italic mb-8">
             Beyond work, I explore AI, build software and create products like{" "}
-            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Aniesh Prep</a>, an independent certification-preparation platform.
+            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">Aniesh Prep</a>, an independent certification-preparation platform.
           </p>
 
           {/* Social Links */}
