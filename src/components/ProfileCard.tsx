@@ -53,13 +53,12 @@ export default function ProfileCard() {
           <h1 className="text-3xl lg:text-4xl tracking-tight font-semibold mb-3 text-black italic">
             Aniesh Kumar
           </h1>
+          <p className="text-base text-lg text-black italic mb-3">
+            At Alteryx, I help customers adopt analytics technology and achieve meaningful business outcomes.
+          </p>
           <p className="text-base text-lg text-black italic mb-8">
-            I’m a curious technologist, customer success professional and independent builder.
-            As a <span>Senior Digital Customer Success Manager at Alteryx</span>, I help customers
-            adopt analytics technology and drive business outcomes. Beyond work, I explore AI,
-            build software and turn ideas into products. I’m also the creator of{" "}
-            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ANIESH PREP</a>, an independent platform for
-            scenario-based certification preparation.
+            Beyond work, I explore AI, build software and create products like{" "}
+            <a href="https://prep.aniesh.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Aniesh Prep</a>, an independent certification-preparation platform.
           </p>
 
           {/* Social Links */}
